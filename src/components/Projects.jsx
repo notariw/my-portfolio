@@ -15,7 +15,7 @@ const Projects = () => {
       title: 'Fake Facial Image Detection (Deep Learning)',
       description: 'Proyek Deep Learning untuk mendeteksi keaslian citra wajah menggunakan 2 Pre-trained model Xception dan MobileNetV2. Proyek ini mampu membedakan antara wajah asli dan manipulasi (AI-generated/Deepfake) dengan menganalisis tekstur dan artefak visual pada tingkat piksel.',
       tech: ['Deep Learning', 'Xception', 'MobileNetV2', 'Computer Vision', 'Python'],
-      githubLink: 'https://github.com/notariw/fake-face-detection',
+      githubLink: 'https://github.com/Razaqiii/deepcheck',
       liveLink: 'https://deepcheck-zariq.vercel.app/',
       imageUrl: fakeFaceImage,
     },
