@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import RotatingText from '../animations/RotatingText';
 
-// Import gambar
+import fakeFaceImage from '../assets/fakeface.png'
 import dataScienceImage from '../assets/data-science.png'
 import technoImage from '../assets/techno.png'
 import figmaImage from '../assets/figma.png'
@@ -10,9 +10,17 @@ import nlpImage from '../assets/NLP.png'
 
 const Projects = () => {
   const allProjectData = useMemo(() => [
-    // 1. DATA SCIENCE
     {
       id: 1,
+      title: 'Fake Facial Image Detection (Deep Learning)',
+      description: 'Proyek Deep Learning untuk mendeteksi keaslian citra wajah menggunakan 2 Pre-trained model Xception dan MobileNetV2. Proyek ini mampu membedakan antara wajah asli dan manipulasi (AI-generated/Deepfake) dengan menganalisis tekstur dan artefak visual pada tingkat piksel.',
+      tech: ['Deep Learning', 'Xception', 'MobileNetV2', 'Computer Vision', 'Python'],
+      githubLink: 'https://github.com/notariw/fake-face-detection',
+      liveLink: 'https://deepcheck-zariq.vercel.app/',
+      imageUrl: fakeFaceImage,
+    },
+    {
+      id: 2,
       title: 'Peramalan Penjualan Ritel & Deteksi Anomali',
       description: 'Proyek Data Science end-to-end yang melibatkan analisis data historis, feature engineering, dan implementasi model Prophet (Meta) untuk meramalkan penjualan harian dan secara otomatis mendeteksi anomali dalam data penjualan ritel.',
       tech: ['Time Series Forecasting', 'Machine Learning', 'Prophet', 'Python'],
@@ -20,9 +28,8 @@ const Projects = () => {
       liveLink: null,
       imageUrl: dataScienceImage,
     },
-    // 2. TECHNO WEBSITE
     {
-      id: 2,
+      id: 3,
       title: 'TECHNO: HIMTI Welcoming Party',
       description: 'Kontribusi frontend pada website resmi acara penyambutan mahasiswa baru Himpunan Mahasiswa Teknik Informatika (HIMTI). Website ini dibangun menggunakan React.js untuk arsitektur komponen dan Tailwind CSS untuk styling yang cepat dan responsive.',
       tech: ['React', 'Tailwind CSS', 'Git/GitHub', 'Kolaborasi Tim'],
@@ -30,9 +37,8 @@ const Projects = () => {
       liveLink: 'https://techno.himtibinus.or.id/', 
       imageUrl: technoImage,
     },
-    // 3. FIGMA
     {
-      id: 3,
+      id: 4,
       title: 'Lomba Desain Figma: Cabel Mobile App',
       description: 'Sebuah proyek desain UI/UX mobile application bertema e-commerce dalam lomba desain TECHFEST HIMTI.',
       tech: ['Figma', 'UI/UX Design', 'Prototyping', 'Visual Design'],
@@ -40,9 +46,8 @@ const Projects = () => {
       liveLink: 'https://www.figma.com/design/60bMWOkqk6AZoOzFyeUJAS/PROJECT-TECHFEST?node-id=0-1&p=f&t=DIF4plveVGZZDoxr-0',
       imageUrl: figmaImage, 
     },
-    // 4. ML (Prediksi Diabetes)
     {
-      id: 4,
+      id: 5,
       title: 'Prediksi Risiko Diabetes (Regresi Logistik)',
       description: 'Sebuah proyek Machine Learning untuk memprediksi risiko diabetes pada pasien wanita menggunakan delapan metrik klinis dan model klasifikasi Regresi Logistik.',
       tech: ['Machine Learning', 'Logistic Regression', 'Scikit-learn', 'Data Viz'],
@@ -50,9 +55,8 @@ const Projects = () => {
       liveLink: 'https://ml-diabetes-testing.streamlit.app/',
       imageUrl: mlDiabetesImage,
     },
-    // 5. NLP
     {
-      id: 5,
+      id: 6,
       title: 'Analisis Sentimen Multibahasa dengan mBERT',
       description: 'Sebuah proyek Natural Language Processing (NLP) yang bertujuan untuk mengklasifikasikan sentimen (positif, negatif, netral) dari teks yang berasal dari berbagai bahasa menggunakan model mBERT (Multilingual BERT).',
       tech: ['mBERT', 'Sentiment Analysis', 'NLP', 'Python', 'Torch', 'Transformer'],
@@ -82,18 +86,14 @@ const Projects = () => {
           />
         </div>
         
-        {/* Container Utama untuk Semua Proyek */}
         <div className="space-y-16">
           {allProjectData.map((project, index) => (
             <div 
               key={project.id} 
               className={`flex flex-col md:flex-row items-center gap-8 ${index % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}
             >
-              {/* Bagian Gambar (Sekarang Bisa Diklik) */}
               <div className="w-full md:w-1/2">
-                {/* 1. Tautan Wrapper untuk Gambar */}
                 <a 
-                  // LOGIKA: Gunakan liveLink jika ada, jika tidak, gunakan githubLink
                   href={project.liveLink || project.githubLink} 
                   target="_blank" 
                   rel="noopener noreferrer"
@@ -101,16 +101,14 @@ const Projects = () => {
                   <img 
                     src={project.imageUrl} 
                     alt={project.title} 
-                    // 2. Efek Hover pada Gambar
                     className="rounded-xl shadow-2xl object-cover w-full h-auto transition-transform duration-300 hover:scale-105"
                   />
                 </a>
               </div>
 
-              {/* Bagian Teks */}
               <div className="w-full md:w-1/2">
                 <h3 className="text-xl md:text-2xl font-bold text-white mb-3">{project.title}</h3>
-                <p className="text-gray-400 mb-4 text-s lg:text-xl">{project.description}</p>
+                <p className="text-gray-400 mb-4 text-sm md:text-base lg:text-lg">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tech.map((tech, index) => (
                     <span key={index} className="px-3 py-1 text-xs md:text-sm font-medium bg-indigo-600/70 text-white rounded-full">
